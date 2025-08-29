@@ -1,0 +1,177 @@
+📘 System Requirements Specification (SRS)
+
+Product: Free Social Media Management Platform (Hootsuite-like, but free)
+Technology Stack: Core PHP, MySQL, free/open-source tools
+
+1. Introduction
+1.1 Purpose
+
+The system allows users to:
+
+Sign up / log in
+
+Connect their social media accounts (Facebook, Instagram, Twitter/X, LinkedIn, TikTok, YouTube, etc. via free APIs)
+
+Create, schedule, and manage posts across multiple platforms
+
+Track basic engagement (likes, comments, shares, followers)
+
+Collaborate in teams (optional later)
+
+1.2 Scope
+
+100% free to use (no payment or subscription module)
+
+Hosted on a PHP/MySQL server (LAMP/WAMP/XAMPP)
+
+Scalable for multiple users
+
+Minimal reliance on third-party paid services
+
+Runs on intranet (local deployment) or online (public hosting with HTTPS)
+
+2. Functional Requirements
+2.1 User Management
+
+User registration/login (with email verification)
+
+Password recovery (via email, MailHog for dev)
+
+User profile (name, email, timezone, role)
+
+2.2 Social Media Account Integration
+
+Connect via OAuth 2.0 where available (e.g., Facebook Graph API, Twitter API, LinkedIn API, etc.)
+
+Store tokens securely in MySQL
+
+Refresh tokens automatically
+
+2.3 Content Management
+
+Create posts (text, images, video, links)
+
+Rich text editor with media upload
+
+Multi-platform posting (choose channels before scheduling)
+
+Drafts, published, scheduled states
+
+2.4 Scheduling System
+
+Set date/time for posts (per channel)
+
+Auto-posting using a background job (Cron job + PHP script)
+
+Queue management dashboard
+
+2.5 Dashboard & Analytics
+
+Calendar view of scheduled posts
+
+Post performance (basic metrics fetched from APIs: likes, comments, shares, followers)
+
+Download/export reports (CSV, Excel)
+
+2.6 Notifications (optional, phase 2)
+
+Email alerts for failed posts
+
+In-app notifications for scheduled post reminders
+
+3. Non-Functional Requirements
+
+Usability: Simple UI, responsive (Bootstrap or TailwindCSS free edition)
+
+Performance: Must handle 1,000+ scheduled posts per day without downtime
+
+Scalability: Add more channels/users with minimal DB refactor
+
+Security:
+
+Use prepared statements (PDO/MySQLi)
+
+HTTPS enforced (Let’s Encrypt free SSL)
+
+Encrypt OAuth tokens
+
+Availability: 99% uptime (with Cron reliability)
+
+Maintainability: Modular PHP functions, documented API integration
+
+4. Technology Stack
+
+Backend: Core PHP 8+
+
+Database: MySQL (MariaDB also fine)
+
+Frontend: Bootstrap 5 or TailwindCSS (open source)
+
+Job Scheduler: Cron (Linux), Task Scheduler (Windows)
+
+Version Control: Git (GitHub/GitLab/Bitbucket free tiers)
+
+APIs:
+
+Facebook Graph API (free tier)
+
+Twitter API (Essential/Free if available)
+
+LinkedIn API (free for posting)
+
+Instagram Basic Display API
+
+YouTube Data API
+
+Other Tools:
+
+MailHog / PHPMailer (for email testing/delivery)
+
+cURL (for API requests)
+
+Composer (dependency management)
+
+5. System Requirements
+5.1 Server Requirements
+
+OS: Linux (Ubuntu preferred) or Windows Server
+
+Web Server: Apache 2.4+ or Nginx
+
+PHP: 8.0+ with extensions: cURL, OpenSSL, mbstring, json, mysqli/pdo_mysql
+
+Database: MySQL 8.0+ (or MariaDB 10.x)
+
+Disk Space: 20GB (for DB + media files)
+
+RAM: Minimum 2GB (for <100 users), 8GB+ for production scale
+
+Processor: 2 vCPU+
+
+5.2 Client Requirements
+
+Browser: Chrome, Firefox, Safari, Edge (latest versions)
+
+Device: PC or mobile (responsive UI)
+
+6. Deployment Requirements
+
+Install PHP & MySQL server (XAMPP/LAMP)
+
+Configure Cron jobs for scheduled posting
+
+Enable HTTPS (Let’s Encrypt)
+
+Create .env config file for API keys and DB credentials
+
+Docker (optional, for easier deployment)
+
+7. Future Enhancements
+
+Team collaboration (multi-user per organization)
+
+Content approval workflow
+
+AI-assisted post generation (using free LLM APIs)
+
+Mobile app (React Native / Flutter open source)
